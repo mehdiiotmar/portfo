@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El Mehdi Benahmed — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080808;
+    --accent: #ff4500;
+    --gold: #ffc200;
+    --text: #f0ece4;
+    --muted: #555;
+    --border: #1a1a1a;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; overflow-x: hidden; }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 99;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.4rem 3rem;
+    background: rgba(8,8,8,0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  .logo { font-family: 'Bebas Neue'; font-size: 1.5rem; letter-spacing: 3px; color: var(--text); text-decoration: none; }
+  .logo span { color: var(--accent); }
+  .nav-right { font-family: 'Space Mono'; font-size: 0.62rem; letter-spacing: 2px; color: var(--muted); text-transform: uppercase; }
+  .dot { display: inline-block; width: 7px; height: 7px; background: #1DBF73; border-radius: 50%; margin-right: 0.5rem; animation: blink 2s ease infinite; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 8rem 3rem 4rem;
+    position: relative; overflow: hidden;
+  }
+  .hero::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 55% 55% at 85% 50%, rgba(255,69,0,0.07), transparent 70%);
+    pointer-events: none;
+  }
+  .eyebrow {
+    font-family: 'Space Mono'; font-size: 0.65rem; letter-spacing: 4px;
+    color: var(--accent); text-transform: uppercase; margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .eyebrow::before { content: ''; width: 28px; height: 1px; background: var(--accent); display: block; }
+  h1 {
+    font-family: 'Bebas Neue'; font-size: clamp(4rem, 11vw, 11rem);
+    line-height: 0.9; letter-spacing: -3px; margin-bottom: 2rem;
+  }
+  h1 .outline { -webkit-text-stroke: 1px rgba(255,255,255,0.18); color: transparent; }
+  .hero-sub { font-size: 1.05rem; color: #777; max-width: 480px; line-height: 1.7; font-weight: 300; margin-bottom: 3.5rem; }
+  .scroll-hint {
+    display: flex; align-items: center; gap: 1rem;
+    font-family: 'Space Mono'; font-size: 0.62rem; letter-spacing: 3px; color: var(--muted); text-transform: uppercase;
+  }
+  .scroll-line { width: 60px; height: 1px; background: var(--muted); }
+
+  .work { padding: 6rem 3rem; }
+  .work-header { margin-bottom: 5rem; }
+  .work-header .label { font-family: 'Space Mono'; font-size: 0.65rem; letter-spacing: 4px; color: var(--accent); text-transform: uppercase; margin-bottom: 0.8rem; }
+  .work-header h2 { font-family: 'Bebas Neue'; font-size: clamp(3rem, 7vw, 6rem); letter-spacing: -1px; line-height: 1; }
+  .work-header h2 span { color: var(--muted); }
+
+  .project {
+    display: grid; grid-template-columns: 1fr 1fr;
+    border: 1px solid var(--border); overflow: hidden;
+    margin-bottom: 2px; min-height: 520px;
+    transition: border-color 0.4s;
+  }
+  .project:hover { border-color: #282828; }
+  .project.reverse { direction: rtl; }
+  .project.reverse > * { direction: ltr; }
+
+  .proj-visual { position: relative; overflow: hidden; background: #0c0c0c; }
+  .proj-visual img { width: 100%; height: 100%; object-fit: cover; display: block; filter: brightness(0.65) saturate(0.6); transition: filter 0.5s, transform 0.6s; }
+  .project:hover .proj-visual img { filter: brightness(0.9) saturate(1); transform: scale(1.05); }
+  .proj-visual-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(8,8,8,0.45) 0%, transparent 55%); }
+  .proj-num { position: absolute; bottom: 1.5rem; right: 1.5rem; font-family: 'Bebas Neue'; font-size: 5rem; color: rgba(255,255,255,0.07); line-height: 1; user-select: none; }
+
+  .proj-info {
+    padding: 3.5rem; display: flex; flex-direction: column; justify-content: center;
+    background: #090909; position: relative;
+  }
+  .proj-info::before {
+    content: ''; position: absolute; top: 0; left: 0;
+    width: 3px; height: 0; background: var(--accent); transition: height 0.5s ease;
+  }
+  .project:hover .proj-info::before { height: 100%; }
+
+  .proj-tag { font-family: 'Space Mono'; font-size: 0.6rem; letter-spacing: 3px; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; }
+  .proj-name { font-family: 'Bebas Neue'; font-size: clamp(2.5rem, 4vw, 4rem); letter-spacing: -1px; line-height: 1; margin-bottom: 0.5rem; }
+  .proj-tagline { font-size: 0.88rem; color: var(--muted); margin-bottom: 1.8rem; font-style: italic; }
+
+  .proj-stats { display: flex; gap: 2rem; margin-bottom: 2rem; padding-bottom: 2rem; border-bottom: 1px solid var(--border); }
+  .stat-val { font-family: 'Bebas Neue'; font-size: 2.2rem; line-height: 1; }
+  .stat-val.o { color: var(--accent); }
+  .stat-val.g { color: var(--gold); }
+  .stat-key { font-family: 'Space Mono'; font-size: 0.56rem; letter-spacing: 1px; color: var(--muted); text-transform: uppercase; margin-top: 0.2rem; }
+
+  .proj-desc { font-size: 0.87rem; color: #666; line-height: 1.7; margin-bottom: 2rem; max-width: 400px; }
+  .proj-pills { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 2.5rem; }
+  .pill { font-family: 'Space Mono'; font-size: 0.57rem; letter-spacing: 1px; text-transform: uppercase; padding: 0.3rem 0.8rem; border: 1px solid var(--border); color: #444; }
+  .project:hover .pill { border-color: #252525; color: #666; }
+  .proj-link {
+    font-family: 'Space Mono'; font-size: 0.68rem; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--text); text-decoration: none; display: inline-flex; align-items: center; gap: 0.6rem;
+    transition: gap 0.2s, color 0.2s; width: fit-content;
+  }
+  .proj-link:hover { color: var(--accent); gap: 1.2rem; }
+
+  .contact-bar {
+    margin: 0 3rem 5rem; background: #0d0d0d;
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 2.5rem 3rem; flex-wrap: wrap; gap: 2rem;
+  }
+  .contact-bar h3 { font-family: 'Bebas Neue'; font-size: 2.5rem; letter-spacing: 1px; }
+  .contact-bar h3 em { font-style: normal; color: var(--accent); }
+  .contact-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn {
+    font-family: 'Space Mono'; font-size: 0.68rem; letter-spacing: 2px; text-transform: uppercase;
+    padding: 0.9rem 1.8rem; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; transition: all 0.2s;
+  }
+  .btn-fill { background: var(--accent); color: #fff; }
+  .btn-fill:hover { box-shadow: 0 8px 30px rgba(255,69,0,0.35); transform: translateY(-2px); }
+  .btn-green { background: #1DBF73; color: #fff; }
+  .btn-green:hover { box-shadow: 0 8px 30px rgba(29,191,115,0.3); transform: translateY(-2px); }
+  .btn-outline { border: 1px solid var(--border); color: var(--text); }
+  .btn-outline:hover { border-color: #444; }
+
+  footer {
+    padding: 2rem 3rem; border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-logo { font-family: 'Bebas Neue'; font-size: 1.2rem; letter-spacing: 3px; }
+  .footer-logo span { color: var(--accent); }
+  footer small { font-family: 'Space Mono'; font-size: 0.6rem; color: var(--muted); letter-spacing: 1px; }
+
+  .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .hero, .work { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .project { grid-template-columns: 1fr; direction: ltr !important; min-height: auto; }
+    .proj-visual { min-height: 240px; }
+    .proj-info { padding: 2rem; }
+    .proj-info::before { width: 0; height: 3px; top: 0; left: 0; bottom: auto; right: auto; transition: width 0.5s; }
+    .project:hover .proj-info::before { width: 100%; height: 3px; }
+    .contact-bar { margin: 0 1.5rem 3rem; padding: 2rem 1.5rem; flex-direction: column; align-items: flex-start; }
+    footer { padding: 2rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <!-- ✏️ YOUR NAME in the logo -->
+  <a href="#" class="logo">EL MEHDI <span>B.</span></a>
+  <span class="nav-right"><span class="dot"></span>Available for projects</span>
+</nav>
+
+<section class="hero">
+  <p class="eyebrow reveal">Landing Page Developer · Morocco</p>
+  <h1 class="reveal">
+    EL MEHDI<br>
+    BENAHMED<br>
+    <span class="outline">DEVELOPER</span>
+  </h1>
+  <p class="hero-sub reveal">
+    I build fast, premium landing pages for restaurants and adventure businesses. Two live projects deployed in Morocco.
+  </p>
+  <div class="scroll-hint reveal">
+    <span class="scroll-line"></span>
+    See my work
+  </div>
+</section>
+
+<section class="work">
+  <div class="work-header reveal">
+    <p class="label">Selected Work — 2026</p>
+    <h2>2 PROJECTS<br><span>IN PRODUCTION</span></h2>
+  </div>
+
+  <!-- ============================================
+       PROJECT 1 — LABROQUE FAST FOOD
+       ============================================ -->
+  <div class="project reveal">
+    <div class="proj-visual">
+
+      <!-- 🖼️ IMAGE 1 — Replace the src below with YOUR LabroQue screenshot URL
+           Example: src="https://i.imgur.com/XXXXXXX.jpg"
+           Or use a local file: src="labroque-screenshot.png"           -->
+      <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=900&q=80" alt="LabroQue Fast Food">
+
+      <div class="proj-visual-overlay"></div>
+      <div class="proj-num">01</div>
+    </div>
+    <div class="proj-info">
+      <div class="proj-tag">🍔 Fast Food · Oujda, Maroc</div>
+      <h2 class="proj-name">LABROQUE<br>FAST FOOD</h2>
+      <p class="proj-tagline">Chef b Tajriba Kbira — Votre snack de confiance</p>
+      <div class="proj-stats">
+        <div>
+          <div class="stat-val g">5</div>
+          <div class="stat-key">Menu Categories</div>
+        </div>
+        <div>
+          <div class="stat-val o">WA</div>
+          <div class="stat-key">Order System</div>
+        </div>
+        <div>
+          <div class="stat-val">48h</div>
+          <div class="stat-key">Built In</div>
+        </div>
+      </div>
+      <p class="proj-desc">Premium snack landing page with animated category filters (Tacos, Options, Snacks, Boissons, Suppléments), WhatsApp ordering form, customer reviews, and Google Maps.</p>
+      <div class="proj-pills">
+        <span class="pill">React</span><span class="pill">Tailwind CSS</span>
+        <span class="pill">WhatsApp API</span><span class="pill">Vercel</span>
+      </div>
+
+      <!-- 🔗 LINK 1 — Replace # with your LabroQue live URL
+           Example: href="https://labroque.vercel.app"                  -->
+      <a href="#" class="proj-link">View Live Site</a>
+
+    </div>
+  </div>
+
+  <!-- ============================================
+       PROJECT 2 — GOQUAD TETOUAN
+       ============================================ -->
+  <div class="project reverse reveal">
+    <div class="proj-visual">
+
+      <!-- 🖼️ IMAGE 2 — Replace the src below with YOUR GoQuad screenshot URL
+           Example: src="https://i.imgur.com/YYYYYYY.jpg"
+           Or use a local file: src="goquad-screenshot.png"             -->
+      <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=900&q=80" alt="GoQuad Tetouan">
+
+      <div class="proj-visual-overlay"></div>
+      <div class="proj-num">02</div>
+    </div>
+    <div class="proj-info">
+      <div class="proj-tag">🏍️ Adventure Tours · Tétouan, Maroc</div>
+      <h2 class="proj-name">GOQUAD<br>TETOUAN</h2>
+      <p class="proj-tagline">Dominate Every Trail — 30 Premium Quads</p>
+      <div class="proj-stats">
+        <div>
+          <div class="stat-val o">30</div>
+          <div class="stat-key">Quads Fleet</div>
+        </div>
+        <div>
+          <div class="stat-val g">3</div>
+          <div class="stat-key">Languages</div>
+        </div>
+        <div>
+          <div class="stat-val">4.9★</div>
+          <div class="stat-key">Rating</div>
+        </div>
+      </div>
+      <p class="proj-desc">Quad rental booking site for Tétouan mountains. Fleet cards with pricing, booking cart, photo gallery, multilingual (EN/FR/AR), rider reviews, and WhatsApp booking CTA.</p>
+      <div class="proj-pills">
+        <span class="pill">Next.js</span><span class="pill">i18n</span>
+        <span class="pill">Booking Cart</span><span class="pill">Vercel</span>
+      </div>
+
+      <!-- 🔗 LINK 2 — Replace with your GoQuad live URL                -->
+      <a href="https://quad-02-oswmoit80-xembs-projects.vercel.app" target="_blank" class="proj-link">View Live Site</a>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     CONTACT — Replace WhatsApp number & email
+     ============================================ -->
+<div class="contact-bar reveal">
+  <h3>WANT A WEBSITE?<br><em>LET'S TALK.</em></h3>
+  <div class="contact-actions">
+
+    <!-- 📱 Replace 212XXXXXXXXX with your real WhatsApp number (no + sign, no spaces)
+         Example: href="https://wa.me/212612345678"                     -->
+    <a href="https://wa.me/212XXXXXXXXX" target="_blank" class="btn btn-fill">💬 WhatsApp</a>
+
+    <!-- 🟢 Replace the href with your real Fiverr profile URL
+         Example: href="https://www.fiverr.com/elmehdibenahmed"         -->
+    <a href="https://www.fiverr.com" target="_blank" class="btn btn-green">🟢 Fiverr</a>
+
+    <!-- ✉️ Replace with your real email                                 -->
+    <a href="mailto:elmehdi@email.com" class="btn btn-outline">✉️ Email</a>
+
+  </div>
+</div>
+
+<footer>
+  <div class="footer-logo">EL MEHDI <span>B.</span></div>
+  <small>© 2026 · El Mehdi Benahmed · Web Developer · Maroc</small>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 100);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
